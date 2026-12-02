@@ -4,7 +4,7 @@
 
 > **Unofficial extension:** An unofficial Raycast extension for T3 Code. Not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
 
-Website: [threadshuttle.saphid.app/raycast](https://threadshuttle.saphid.app/raycast) · Repository: [github.com/saphid/threadshuttle](https://github.com/saphid/threadshuttle)
+Website: [t3fun.saphid.com/raycast](https://t3fun.saphid.com/raycast) · Repository: [github.com/saphid/threadshuttle](https://github.com/saphid/threadshuttle)
 
 ![Threadshuttle Start Thread prefilled from a Cmd+S Quicklink preset](docs/media/preset-draft.png)
 
