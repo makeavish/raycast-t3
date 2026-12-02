@@ -48,7 +48,7 @@ npm run test:local
 - **Preserve security invariants:**
   - Never read or write `~/.t3/userdata` SQLite databases directly.
   - Never auto-launch threads from Quicklinks, deep links, or command arguments—always require explicit user submission (`⌘↵`).
-  - Keep local discovery fail-closed behind loopback + `lsof` PID listener verification and keep `approval-required` as the default local access ceiling.
+  - Keep local discovery fail-closed behind loopback + `lsof` PID listener verification and enforce digest-bound ceiling markers whenever **Local Access** changes.
   - Keep `redirect: "error"` on OAuth and MCP requests.
 - **Sanitize fixtures and media:** Never commit personal email addresses, phone numbers, real machine hostnames, tokens, or screenshots containing private workspace data. Use purely fictional names (`studio-mac`, `build-box`, `billing-api`, `docs-site`).
 

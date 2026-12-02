@@ -14,13 +14,13 @@ When **Remote T3 Code Address (Optional)** is left blank, the extension discover
 - Accepts only `http://` loopback origins (`127.0.0.1`, `localhost`, or `::1`) whose URL port matches the recorded port.
 - Before sending any pairing code, OAuth exchange, MCP call, or token revocation request to a local server, it runs `/usr/sbin/lsof -nP -a -p <pid> -iTCP:<port> -sTCP:LISTEN -F n` on macOS to verify that the exact recorded PID currently owns the listening TCP socket on that loopback host/port. If verification fails—or on unsupported platforms—it fails closed and refuses to transmit credentials.
 
-### 2. Least-Privilege Default Ceiling (`approval-required`)
+### 2. Configurable Local Access Ceiling (Defaults to `full-access`)
 
-Local zero-click pairing defaults to the `approval-required` permission ceiling:
+Local zero-click pairing defaults to the `full-access` permission ceiling so local threads run with full control out of the box:
 
-- Users can explicitly raise the ceiling (e.g., to `auto`, `auto-accept-edits`, or `full-access`) or lower it (`read-only`) in Extension Preferences.
+- Users can explicitly tighten the ceiling (to `auto`, `auto-accept-edits`, `approval-required`, or `read-only`) in Extension Preferences at any time.
 - Changing **Local Access** revokes the previous grant and mints a fresh token at the new ceiling.
-- Tool permission approvals cannot be granted over MCP; they must still be approved directly in T3 Code.
+- Tool permission approvals cannot be granted over MCP; when running below `full-access`, approvals still happen directly inside T3 Code.
 
 ### 3. SHA-256 Digest-Bound Ceiling Markers
 

@@ -892,16 +892,16 @@ test("local browser fallback rechecks epoch synchronously after disconnected-fla
   assert.equal(browserPrompts, 0, "must not open browser OAuth when epoch changed during paused flag read");
 });
 
-test("default localAccess is approval-required when preference is unset", async () => {
-  assert.equal(normalizeLocalAccess(undefined), "approval-required");
-  assert.equal(normalizeLocalAccess(""), "approval-required");
-  assert.equal(normalizeLocalAccess("unknown-level"), "approval-required");
+test("default localAccess is full-access when preference is unset", async () => {
+  assert.equal(normalizeLocalAccess(undefined), "full-access");
+  assert.equal(normalizeLocalAccess(""), "full-access");
+  assert.equal(normalizeLocalAccess("unknown-level"), "full-access");
 
   const h = makeHarness({ local: makeLocal(3773) });
   await h.client.t3("t3_environment_read");
   assert.equal(h.localOAuthCalls.length, 1);
-  assert.equal(h.localOAuthCalls[0]?.access, "approval-required");
-  assert.ok(h.client.cacheScope().includes(":approval-required#"));
+  assert.equal(h.localOAuthCalls[0]?.access, "full-access");
+  assert.ok(h.client.cacheScope().includes(":full-access#"));
 });
 
 test("persistent local disconnect blocks subsequent t3() calls with zero CLI/HTTP calls until reconnect()", async () => {
@@ -969,5 +969,5 @@ test("remote signOut does not set local disconnected state", async () => {
   h.setPrefs({ remoteServerUrl: "" });
   await h.client.t3("t3_environment_read");
   assert.equal(h.localOAuthCalls.length, 1);
-  assert.equal(h.localOAuthCalls[0]?.access, "approval-required");
+  assert.equal(h.localOAuthCalls[0]?.access, "full-access");
 });

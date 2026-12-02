@@ -1,5 +1,5 @@
 // Verifies raycast-t3 local T3 Code discovery, listener ownership, CLI pairing code minting,
-// loopback PKCE OAuth with the default `approval-required` ceiling, and live MCP tool calls,
+// loopback PKCE OAuth with the default `full-access` ceiling, and live MCP tool calls,
 // always revoking its temporary token in `finally`.
 import assert from "node:assert/strict";
 
@@ -25,7 +25,7 @@ assert.ok(cli, `No local t3 CLI found under ${local.baseDir}`);
 console.log("local server:", local.origin, "pid:", local.pid, "cli:", cli);
 
 const defaultAccess = normalizeLocalAccess(undefined);
-assert.equal(defaultAccess, "approval-required", "Default Local Access must be approval-required");
+assert.equal(defaultAccess, "full-access", "Default Local Access must be full-access");
 
 const pairingCode = await mintLocalPairingCode(local.baseDir);
 assert.ok(pairingCode, "mintLocalPairingCode returned undefined");
@@ -50,7 +50,7 @@ try {
 
   const env = await session.call<{ environmentId: string; label: string }>("t3_environment_read", {});
   const caps = await session.call<Capabilities>("orchestrator_capabilities", {});
-  assert.equal(caps.runtimeMode, "approval-required", "Expected approval-required runtime ceiling");
+  assert.equal(caps.runtimeMode, "full-access", "Expected full-access runtime ceiling");
 
   const links = await session
     .call<{ links: Array<{ label: string; status: string }> }>("t3_environment_links", {})

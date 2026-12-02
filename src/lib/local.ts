@@ -22,9 +22,7 @@ export const LOCAL_ACCESS_LEVELS = [
 export type LocalAccess = (typeof LOCAL_ACCESS_LEVELS)[number];
 
 export function normalizeLocalAccess(value: string | undefined): LocalAccess {
-  return (LOCAL_ACCESS_LEVELS as readonly string[]).includes(value ?? "")
-    ? (value as LocalAccess)
-    : "approval-required";
+  return (LOCAL_ACCESS_LEVELS as readonly string[]).includes(value ?? "") ? (value as LocalAccess) : "full-access";
 }
 
 export type LocalServer = {

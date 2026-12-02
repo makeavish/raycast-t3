@@ -8,7 +8,7 @@ import { writeFileSync } from "node:fs";
 import { McpSession, serverOrigin } from "../src/lib/mcp.ts";
 import { RAYCAST_REDIRECT_URI, exchangeCode, registerClient, revokeToken } from "../src/lib/oauth.ts";
 
-const [rawOrigin, pairingCode, access = "approval-required", dump] = process.argv.slice(2);
+const [rawOrigin, pairingCode, access = "full-access", dump] = process.argv.slice(2);
 if (!rawOrigin || !pairingCode) throw new Error("usage: smoke.mts <origin> <pairing-code> [access] [dump]");
 const origin = serverOrigin(rawOrigin);
 

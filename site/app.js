@@ -2,7 +2,7 @@
   "use strict";
 
   const INSTALL_COMMAND =
-    "git clone --branch v0.1.1 --depth 1 https://github.com/saphid/raycast-t3.git && cd raycast-t3 && npm ci && npm run install:local";
+    "git clone --branch v0.1.2 --depth 1 https://github.com/saphid/raycast-t3.git && cd raycast-t3 && npm ci && npm run install:local";
 
   const PRESETS = [
     {
@@ -13,7 +13,7 @@
       environment: "studio-mac (Local Desktop)",
       project: "acme-api",
       model: "Claude Opus · high effort",
-      ceiling: "approval-required",
+      ceiling: "full-access",
       workspace: "Git worktree from origin/main",
       target: "t3code://threads/thr_api_01",
       defaultPrompt: "Audit auth token refresh race under concurrent WebSocket reconnects"
@@ -26,7 +26,7 @@
       environment: "studio-mac (Local Desktop)",
       project: "acme-web",
       model: "Gemini Neon · medium effort",
-      ceiling: "approval-required",
+      ceiling: "full-access",
       workspace: "Git worktree from origin/main",
       target: "t3code://threads/thr_docs_02",
       defaultPrompt: "Add keyboard navigation tests and update docs for preset hotkeys"
@@ -52,7 +52,7 @@
       environment: "studio-mac (Local Desktop)",
       project: "Scratch (no repo)",
       model: "Claude Haiku · fast",
-      ceiling: "approval-required",
+      ceiling: "full-access",
       workspace: "Ephemeral scratch workspace",
       target: "t3code://threads/thr_fix_04",
       defaultPrompt: "Convert this JSON schema diff into a concise migration checklist"

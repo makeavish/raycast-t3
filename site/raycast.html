@@ -6,7 +6,7 @@
     <title>Unofficial Raycast Extension for T3 Code · raycast-t3</title>
     <meta
       name="description"
-      content="An unofficial local-first Raycast extension for T3 Code on macOS with zero browser sign-in, one-keystroke presets, and approval-required defaults."
+      content="An unofficial local-first Raycast extension for T3 Code on macOS with zero browser sign-in, one-keystroke presets, and configurable permission ceilings."
     />
     <link rel="canonical" href="https://t3fun.saphid.app/raycast" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -88,7 +88,7 @@
         <div class="container hero-inner">
           <div class="hero-icon-badge">
             <img class="hero-icon" src="/icon.svg" alt="raycast-t3 icon" width="34" height="34" />
-            <span class="hero-eyebrow">raycast-t3 · v0.1.1 · macOS</span>
+            <span class="hero-eyebrow">raycast-t3 · v0.1.2 · macOS</span>
           </div>
 
           <h1 id="hero-heading">From hotkey to <span class="hero-accent">thread.</span></h1>
@@ -100,7 +100,7 @@
 
           <p class="hero-lead">
             Launch, search, and steer T3 Code threads across your Mac and linked environments straight from Raycast —
-            local-first with zero browser sign-in, one-keystroke presets, and an <code>approval-required</code> default ceiling.
+            local-first with zero browser sign-in, one-keystroke presets, and full control by default.
           </p>
 
           <div class="hero-ctas">
@@ -116,7 +116,7 @@
 
           <ul class="hero-facts" aria-label="Key highlights">
             <li><span class="fact-dot" aria-hidden="true"></span>Local loopback PKCE OAuth</li>
-            <li><span class="fact-dot" aria-hidden="true"></span><code>approval-required</code> default</li>
+            <li><span class="fact-dot" aria-hidden="true"></span><code>full-access</code> default (configurable)</li>
             <li><span class="fact-dot" aria-hidden="true"></span>8 focused commands</li>
             <li><span class="fact-dot" aria-hidden="true"></span>Zero telemetry</li>
           </ul>
@@ -207,7 +207,7 @@
                   <button type="button" class="preset-item" role="option" data-preset-index="0" aria-selected="true">
                     <div class="preset-main">
                       <div class="preset-title">Opus · Backend API (Local Mac)</div>
-                      <div class="preset-sub">studio-mac · acme-api · approval-required</div>
+                      <div class="preset-sub">studio-mac · acme-api · full-access</div>
                     </div>
                     <span class="pill pill-accent">Local</span>
                   </button>
@@ -215,7 +215,7 @@
                   <button type="button" class="preset-item" role="option" data-preset-index="1" aria-selected="false">
                     <div class="preset-main">
                       <div class="preset-title">Neon · Docs &amp; Tests (Local Mac)</div>
-                      <div class="preset-sub">studio-mac · acme-web · approval-required</div>
+                      <div class="preset-sub">studio-mac · acme-web · full-access</div>
                     </div>
                     <span class="pill">Local</span>
                   </button>
@@ -258,7 +258,7 @@
                     </div>
                     <div>
                       <dt>Permission Ceiling</dt>
-                      <dd id="draft-ceiling" class="mono-value">approval-required</dd>
+                      <dd id="draft-ceiling" class="mono-value">full-access</dd>
                     </div>
                     <div>
                       <dt>Workspace</dt>
@@ -541,7 +541,7 @@
               <!-- Bottom Row (Steps 4 -> 5 -> 6) -->
               <rect x="36" y="160" width="262" height="64" rx="11" class="arch-box" />
               <text x="52" y="186" class="arch-node-title">4. Loopback PKCE OAuth</text>
-              <text x="52" y="206" class="arch-node-sub">Silent local exchange · approval-required</text>
+              <text x="52" y="206" class="arch-node-sub">Silent local exchange · full-access</text>
 
               <line x1="298" y1="192" x2="342" y2="192" class="arch-arrow" marker-end="url(#arrow-accent)" />
 
@@ -719,10 +719,10 @@
             <div>
               <div class="code-card">
                 <div class="code-card-head">
-                  <span class="code-card-label">macOS Terminal · Tag-Pinned (v0.1.1)</span>
+                  <span class="code-card-label">macOS Terminal · Tag-Pinned (v0.1.2)</span>
                   <button id="copy-install-btn" class="copy-btn" type="button">Copy</button>
                 </div>
-                <pre class="code-pre"><code id="install-command-code">git clone --branch v0.1.1 --depth 1 https://github.com/saphid/raycast-t3.git &amp;&amp; cd raycast-t3 &amp;&amp; npm ci &amp;&amp; npm run install:local</code></pre>
+                <pre class="code-pre"><code id="install-command-code">git clone --branch v0.1.2 --depth 1 https://github.com/saphid/raycast-t3.git &amp;&amp; cd raycast-t3 &amp;&amp; npm ci &amp;&amp; npm run install:local</code></pre>
               </div>
               <p id="copy-install-status" class="sr-only" role="status" aria-live="polite"></p>
               <p class="install-note">
@@ -757,7 +757,7 @@
               <span class="step-num">2</span>
               <h3>Pick Target &amp; Confirm</h3>
               <p>
-                Choose a project (or Scratch), model, and ceiling (defaults to <code>approval-required</code>), enter
+                Choose a project (or Scratch), model, and permissions (defaults to <code>full-access</code>), enter
                 your prompt, and press <kbd>⌘↵</kbd> to open the thread in T3 Code Desktop.
               </p>
             </article>
@@ -775,8 +775,8 @@
           <div class="upgrade-callout" role="note">
             <h3>Upgrading from an earlier prototype?</h3>
             <p>
-              <code>raycast-t3</code> uses its own extension identity, stricter ceiling defaults, and origin-isolated Keychain
-              keys. After installing <code>v0.1.1</code>, <strong>re-save your Quicklink presets</strong> with
+              <code>raycast-t3</code> uses its own extension identity, configurable permission ceilings, and origin-isolated Keychain
+              keys. After installing <code>v0.1.2</code>, <strong>re-save your Quicklink presets</strong> with
               <kbd>⌘S</kbd> and <strong>revoke any older prototype grant</strong> inside T3 Code under
               <strong>Settings → Sharing &amp; access</strong>.
             </p>
@@ -798,11 +798,11 @@
 
           <div class="security-grid">
             <article class="card">
-              <span class="security-tag">Default Ceiling</span>
-              <h3><code>approval-required</code> by default</h3>
+              <span class="security-tag">Configurable Ceiling</span>
+              <h3><code>full-access</code> default, tighten anytime</h3>
               <p>
-                Local auto-auth defaults to <code>approval-required</code> rather than unrestricted access. Permission
-                approvals cannot be granted over MCP — they always stay inside T3 Code itself.
+                Local auto-auth defaults to <code>full-access</code> for frictionless local use and can be dialed down to
+                <code>auto</code>, <code>approval-required</code>, or <code>read-only</code> in preferences — changing it revokes the old grant.
               </p>
             </article>
 
