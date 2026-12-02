@@ -1,4 +1,4 @@
-// Signs in to a T3 Code server the way Threadshuttle does (register, authorize, approve with a
+// Signs in to a T3 Code server the way raycast-t3 does (register, authorize, approve with a
 // pairing code, exchange), calls read-only MCP tools, and always revokes its temporary token.
 // Usage:
 //   npx tsx scripts/smoke.mts <origin> <pairing-code> [access] [dump-tools.json]

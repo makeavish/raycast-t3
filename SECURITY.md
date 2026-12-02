@@ -1,18 +1,18 @@
 # Security Policy
 
-> **Unofficial extension:** Threadshuttle is an unofficial Raycast extension for T3 Code. Not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
+> **Unofficial extension:** `raycast-t3` is an unofficial Raycast extension for T3 Code. Not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
 
 ## Security Architecture
 
-Threadshuttle communicates exclusively with T3 Code's documented MCP and OAuth endpoints. It is designed around defense-in-depth defaults so that local convenience does not weaken host or session boundaries.
+This extension communicates exclusively with T3 Code's documented MCP and OAuth endpoints. It is designed around defense-in-depth defaults so that local convenience does not weaken host or session boundaries.
 
 ### 1. Local Loopback Discovery & `lsof` PID Listener Verification
 
-When **Remote T3 Code Address (Optional)** is left blank, Threadshuttle discovers a local T3 Code Desktop instance by reading `~/.t3/userdata/server-runtime.json`:
+When **Remote T3 Code Address (Optional)** is left blank, the extension discovers a local T3 Code Desktop instance by reading `~/.t3/userdata/server-runtime.json`:
 
 - Rejects missing, malformed, or dead PIDs.
 - Accepts only `http://` loopback origins (`127.0.0.1`, `localhost`, or `::1`) whose URL port matches the recorded port.
-- Before sending any pairing code, OAuth exchange, MCP call, or token revocation request to a local server, Threadshuttle runs `/usr/sbin/lsof -nP -a -p <pid> -iTCP:<port> -sTCP:LISTEN -F n` on macOS to verify that the exact recorded PID currently owns the listening TCP socket on that loopback host/port. If verification fails—or on unsupported platforms—Threadshuttle fails closed and refuses to transmit credentials.
+- Before sending any pairing code, OAuth exchange, MCP call, or token revocation request to a local server, it runs `/usr/sbin/lsof -nP -a -p <pid> -iTCP:<port> -sTCP:LISTEN -F n` on macOS to verify that the exact recorded PID currently owns the listening TCP socket on that loopback host/port. If verification fails—or on unsupported platforms—it fails closed and refuses to transmit credentials.
 
 ### 2. Least-Privilege Default Ceiling (`approval-required`)
 
@@ -52,7 +52,7 @@ Every local grant records a ceiling marker binding the grant source (`cli` or `b
 
 ### 7. No Direct Writes to `~/.t3/userdata`
 
-- Threadshuttle only performs a read-only lookup of `~/.t3/userdata/server-runtime.json` for local discovery and invokes the sanctioned local `t3` CLI (`~/.t3/bin/t3 auth pairing create --json --ttl 2m ...`) to mint a short-lived one-time pairing code.
+- `raycast-t3` only performs a read-only lookup of `~/.t3/userdata/server-runtime.json` for local discovery and invokes the sanctioned local `t3` CLI (`~/.t3/bin/t3 auth pairing create --json --ttl 2m ...`) to mint a short-lived one-time pairing code.
 - It never opens, queries, or writes to `~/.t3/userdata` SQLite databases or internal application state files.
 
 ---
@@ -61,7 +61,7 @@ Every local grant records a ceiling marker binding the grant source (`cli` or `b
 
 Please report security vulnerabilities privately through **GitHub Security Advisories**:
 
-- Open a private advisory at [github.com/saphid/threadshuttle/security/advisories/new](https://github.com/saphid/threadshuttle/security/advisories/new).
+- Open a private advisory at [github.com/saphid/raycast-t3/security/advisories/new](https://github.com/saphid/raycast-t3/security/advisories/new).
 
 Please **do not** file public GitHub issues for suspected security vulnerabilities.
 

@@ -1,10 +1,10 @@
 {
   "$schema": "https://www.raycast.com/schemas/extension.json",
-  "name": "threadshuttle",
-  "version": "0.1.0",
-  "title": "Threadshuttle",
-  "description": "From hotkey to thread. Unofficial Raycast extension for T3 Code: start, search, and steer threads across local and linked environments.",
-  "icon": "threadshuttle-icon.png",
+  "name": "raycast-t3",
+  "version": "0.1.1",
+  "title": "raycast-t3",
+  "description": "Unofficial Raycast extension for T3 Code: start, search, and steer threads across local and linked environments.",
+  "icon": "icon.png",
   "author": "saphid",
   "platforms": [
     "macOS"
@@ -18,7 +18,7 @@
     {
       "name": "start-thread",
       "title": "Start Thread",
-      "subtitle": "Threadshuttle",
+      "subtitle": "raycast-t3",
       "description": "Start a thread with a chosen environment, project, model, options and permissions. Type a prompt to start it with your last settings.",
       "mode": "view",
       "arguments": [
@@ -33,50 +33,50 @@
     {
       "name": "search-threads",
       "title": "Search Threads",
-      "subtitle": "Threadshuttle",
+      "subtitle": "raycast-t3",
       "description": "Find threads and open, message, interrupt, answer or organize them.",
       "mode": "view"
     },
     {
       "name": "projects",
       "title": "Projects",
-      "subtitle": "Threadshuttle",
+      "subtitle": "raycast-t3",
       "description": "Browse, add, clone and manage projects.",
       "mode": "view"
     },
     {
       "name": "environments",
       "title": "Environments",
-      "subtitle": "Threadshuttle",
+      "subtitle": "raycast-t3",
       "description": "This server and its linked machines, with their load.",
       "mode": "view"
     },
     {
       "name": "scheduled-tasks",
       "title": "Scheduled Tasks",
-      "subtitle": "Threadshuttle",
+      "subtitle": "raycast-t3",
       "description": "Run, pause, edit and create scheduled tasks.",
       "mode": "view"
     },
     {
       "name": "workflows",
       "title": "Workflows",
-      "subtitle": "Threadshuttle",
+      "subtitle": "raycast-t3",
       "description": "Follow workflow runs and answer their questions.",
       "mode": "view"
     },
     {
       "name": "set-theme",
       "title": "Set Theme",
-      "subtitle": "Threadshuttle",
+      "subtitle": "raycast-t3",
       "description": "Switch T3 Code theme and appearance.",
       "mode": "view"
     },
     {
       "name": "sign-out",
       "title": "Disconnect from T3 Code",
-      "subtitle": "Threadshuttle",
-      "description": "Revoke and pause Threadshuttle's T3 Code connection until you reconnect.",
+      "subtitle": "raycast-t3",
+      "description": "Revoke and pause the extension's T3 Code connection until you reconnect.",
       "mode": "no-view"
     }
   ],

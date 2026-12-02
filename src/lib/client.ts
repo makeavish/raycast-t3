@@ -25,7 +25,7 @@ export class LocalServerNotRunningError extends Error {
 
 export class LocalDisconnectedError extends Error {
   constructor() {
-    super("Threadshuttle is disconnected from local T3 Code. Reconnect when ready.");
+    super("Disconnected from local T3 Code. Reconnect when ready.");
     this.name = "LocalDisconnectedError";
   }
 }

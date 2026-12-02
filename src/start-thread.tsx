@@ -68,7 +68,7 @@ export default function Command(props: Props) {
   if (props.launchContext && preset?.origin !== currentServer) {
     return (
       <Detail
-        markdown={`# Quicklink for another server\n\nThis Quicklink was saved for **${preset?.origin ?? "an unknown server"}**, but Threadshuttle now connects to **${currentServer}**. Save a new Quicklink from Start Thread.`}
+        markdown={`# Quicklink for another server\n\nThis Quicklink was saved for **${preset?.origin ?? "an unknown server"}**, but raycast-t3 now connects to **${currentServer}**. Save a new Quicklink from Start Thread.`}
         actions={
           <ActionPanel>
             <Action.Push title="Start Thread Here" target={<StartThreadForm prompt={prompt} />} />

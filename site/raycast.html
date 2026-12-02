@@ -3,38 +3,38 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Threadshuttle — Unofficial Raycast Extension for T3 Code</title>
+    <title>Unofficial Raycast Extension for T3 Code · raycast-t3</title>
     <meta
       name="description"
-      content="From hotkey to thread. An unofficial local-first Raycast extension for T3 Code on macOS with zero browser sign-in, one-keystroke presets, and approval-required defaults."
+      content="An unofficial local-first Raycast extension for T3 Code on macOS with zero browser sign-in, one-keystroke presets, and approval-required defaults."
     />
-    <link rel="canonical" href="https://t3fun.saphid.com/raycast" />
+    <link rel="canonical" href="https://t3fun.saphid.app/raycast" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Threadshuttle" />
-    <meta property="og:title" content="Threadshuttle — From hotkey to thread." />
+    <meta property="og:site_name" content="raycast-t3" />
+    <meta property="og:title" content="Unofficial Raycast Extension for T3 Code" />
     <meta
       property="og:description"
-      content="An unofficial Raycast extension for T3 Code. Local-first desktop pairing with zero browser sign-in, one-keystroke presets, and approval-required defaults."
+      content="Local-first Raycast extension for T3 Code on macOS: start, search, and steer threads across local and linked machines with zero browser sign-in."
     />
-    <meta property="og:url" content="https://t3fun.saphid.com/raycast" />
-    <meta property="og:image" content="https://t3fun.saphid.com/og-image.png" />
+    <meta property="og:url" content="https://t3fun.saphid.app/raycast" />
+    <meta property="og:image" content="https://t3fun.saphid.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Threadshuttle brand mark and command palette preview — From hotkey to thread. Unofficial Raycast extension for T3 Code."
+      content="Command palette preview for raycast-t3 — unofficial local-first Raycast extension for T3 Code."
     />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Threadshuttle — From hotkey to thread." />
+    <meta name="twitter:title" content="Unofficial Raycast Extension for T3 Code" />
     <meta
       name="twitter:description"
-      content="An unofficial local-first Raycast extension for T3 Code on macOS."
+      content="Local-first Raycast extension for T3 Code on macOS with zero browser sign-in and one-keystroke presets."
     />
-    <meta name="twitter:image" content="https://t3fun.saphid.com/og-image.png" />
+    <meta name="twitter:image" content="https://t3fun.saphid.app/og-image.png" />
 
     <link rel="stylesheet" href="/styles.css" />
     <script src="/app.js" defer></script>
@@ -44,9 +44,9 @@
 
     <header class="site-header">
       <div class="container header-inner">
-        <a class="brand-link" href="/raycast" aria-label="Threadshuttle home">
+        <a class="brand-link" href="/raycast" aria-label="raycast-t3 home">
           <img class="brand-mark" src="/icon.svg" alt="" width="32" height="32" />
-          <span>Threadshuttle</span>
+          <span>raycast-t3</span>
         </a>
 
         <nav class="nav-links" aria-label="Primary navigation">
@@ -60,7 +60,7 @@
         <div class="header-actions">
           <a
             class="btn btn-secondary btn-sm"
-            href="https://github.com/saphid/threadshuttle"
+            href="https://github.com/saphid/raycast-t3"
             rel="noopener noreferrer"
           >
             GitHub
@@ -87,8 +87,8 @@
       <section class="hero" aria-labelledby="hero-heading">
         <div class="container hero-inner">
           <div class="hero-icon-badge">
-            <img class="hero-icon" src="/icon.svg" alt="Threadshuttle geometric shuttle and thread mark" width="34" height="34" />
-            <span class="hero-eyebrow">Threadshuttle · v0.1.0 · macOS</span>
+            <img class="hero-icon" src="/icon.svg" alt="raycast-t3 icon" width="34" height="34" />
+            <span class="hero-eyebrow">raycast-t3 · v0.1.1 · macOS</span>
           </div>
 
           <h1 id="hero-heading">From hotkey to <span class="hero-accent">thread.</span></h1>
@@ -107,7 +107,7 @@
             <a class="btn btn-primary" href="#install">Install on macOS</a>
             <a
               class="btn btn-secondary"
-              href="https://github.com/saphid/threadshuttle"
+              href="https://github.com/saphid/raycast-t3"
               rel="noopener noreferrer"
             >
               View on GitHub
@@ -130,7 +130,7 @@
             <p class="section-kicker">Interactive Preview</p>
             <h2 id="demo-heading">Try the command palette workflow</h2>
             <p>
-              Explore how Threadshuttle structures threads, presets, and linked machines. Everything below uses
+              Explore how the extension structures threads, presets, and linked machines. Everything below uses
               fictional local data and makes zero network requests.
             </p>
           </div>
@@ -485,7 +485,7 @@
             <p class="section-kicker">Architecture</p>
             <h2 id="architecture-heading">How local-first pairing works</h2>
             <p>
-              Leave the remote server field blank on macOS and Threadshuttle pairs directly with your local T3 Code
+              Leave the remote server field blank on macOS and the extension pairs directly with your local T3 Code
               Desktop instance — no browser popups, no copy-pasted tokens, and full reach into linked environments.
             </p>
           </div>
@@ -497,7 +497,7 @@
               role="img"
               aria-labelledby="arch-svg-title arch-svg-desc"
             >
-              <title id="arch-svg-title">Threadshuttle Local-First vs Optional Remote Connection Architecture</title>
+              <title id="arch-svg-title">Local-First vs Optional Remote Connection Architecture</title>
               <desc id="arch-svg-desc">
                 Comparison diagram showing the default Local Desktop flow (server-runtime.json, lsof PID verification,
                 bundled t3 CLI one-time pairing, loopback PKCE OAuth, Keychain plus Linked Environments, and t3code://
@@ -719,16 +719,16 @@
             <div>
               <div class="code-card">
                 <div class="code-card-head">
-                  <span class="code-card-label">macOS Terminal · Tag-Pinned (v0.1.0)</span>
+                  <span class="code-card-label">macOS Terminal · Tag-Pinned (v0.1.1)</span>
                   <button id="copy-install-btn" class="copy-btn" type="button">Copy</button>
                 </div>
-                <pre class="code-pre"><code id="install-command-code">git clone --branch v0.1.0 --depth 1 https://github.com/saphid/threadshuttle.git &amp;&amp; cd threadshuttle &amp;&amp; npm ci &amp;&amp; npm run install:local</code></pre>
+                <pre class="code-pre"><code id="install-command-code">git clone --branch v0.1.1 --depth 1 https://github.com/saphid/raycast-t3.git &amp;&amp; cd raycast-t3 &amp;&amp; npm ci &amp;&amp; npm run install:local</code></pre>
               </div>
               <p id="copy-install-status" class="sr-only" role="status" aria-live="polite"></p>
               <p class="install-note">
                 Builds the Raycast bundle locally and installs it into your local Raycast extensions directory. Inspect
                 the full source on
-                <a href="https://github.com/saphid/threadshuttle" rel="noopener noreferrer">GitHub</a> before running.
+                <a href="https://github.com/saphid/raycast-t3" rel="noopener noreferrer">GitHub</a> before running.
               </p>
             </div>
 
@@ -775,8 +775,8 @@
           <div class="upgrade-callout" role="note">
             <h3>Upgrading from an earlier prototype?</h3>
             <p>
-              Threadshuttle uses its own extension identity, stricter ceiling defaults, and origin-isolated Keychain
-              keys. After installing <code>v0.1.0</code>, <strong>re-save your Quicklink presets</strong> with
+              <code>raycast-t3</code> uses its own extension identity, stricter ceiling defaults, and origin-isolated Keychain
+              keys. After installing <code>v0.1.1</code>, <strong>re-save your Quicklink presets</strong> with
               <kbd>⌘S</kbd> and <strong>revoke any older prototype grant</strong> inside T3 Code under
               <strong>Settings → Sharing &amp; access</strong>.
             </p>
@@ -791,7 +791,7 @@
             <p class="section-kicker">Security &amp; Trust Model</p>
             <h2 id="security-heading">Conservative defaults, verifiable boundaries</h2>
             <p>
-              Threadshuttle is designed so launching an agent from a hotkey never silently escalates privileges or
+              The extension is designed so launching an agent from a hotkey never silently escalates privileges or
               writes to your live T3 Code database.
             </p>
           </div>
@@ -810,7 +810,7 @@
               <span class="security-tag">Local Verification</span>
               <h3><code>lsof</code> listener ownership check</h3>
               <p>
-                Before initiating local pairing, Threadshuttle verifies via <code>lsof</code> that the loopback port
+                Before initiating local pairing, the extension verifies via <code>lsof</code> that the loopback port
                 reported in <code>server-runtime.json</code> is actually owned by the expected T3 Code PID.
               </p>
             </article>
@@ -846,7 +846,7 @@
               <span class="security-tag">Minimal Footprint</span>
               <h3>Zero writes to <code>~/.t3/userdata</code></h3>
               <p>
-                Threadshuttle never writes to your live T3 Code database, never bundles third-party analytics, and ships
+                This extension never writes to your live T3 Code database, never bundles third-party analytics, and ships
                 zero telemetry — both in the extension and on this static site.
               </p>
             </article>
@@ -860,18 +860,18 @@
         <div class="footer-top">
           <a class="brand-link" href="/raycast">
             <img class="brand-mark" src="/icon.svg" alt="" width="28" height="28" />
-            <span>Threadshuttle</span>
+            <span>raycast-t3</span>
           </a>
 
           <nav class="footer-links" aria-label="Footer links">
-            <a href="https://github.com/saphid/threadshuttle" rel="noopener noreferrer">GitHub</a>
-            <a href="https://github.com/saphid/threadshuttle/blob/main/LICENSE" rel="noopener noreferrer">MIT License</a>
-            <a href="https://github.com/saphid/threadshuttle/blob/main/SECURITY.md" rel="noopener noreferrer">Security Policy</a>
+            <a href="https://github.com/saphid/raycast-t3" rel="noopener noreferrer">GitHub</a>
+            <a href="https://github.com/saphid/raycast-t3/blob/main/LICENSE" rel="noopener noreferrer">MIT License</a>
+            <a href="https://github.com/saphid/raycast-t3/blob/main/SECURITY.md" rel="noopener noreferrer">Security Policy</a>
           </nav>
         </div>
 
         <p class="footer-legal">
-          T3 Code is a trademark of T3 Tools, Inc. Threadshuttle is an independent, unofficial project. Not affiliated
+          T3 Code is a trademark of T3 Tools, Inc. <code>raycast-t3</code> is an independent, unofficial project. Not affiliated
           with, endorsed by, or maintained by T3 Tools, Inc.
         </p>
       </div>

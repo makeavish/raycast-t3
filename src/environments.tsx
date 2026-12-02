@@ -176,8 +176,8 @@ function EnvironmentItem(props: {
                 const confirmed = await confirmAlert({
                   title: local ? "Disconnect from T3 Code?" : "Sign out of T3 Code?",
                   message: local
-                    ? "Threadshuttle revokes its current sign-in and pauses local auto-sign-in until you reconnect."
-                    : "Threadshuttle forgets and revokes its sign-in. The next command asks you to approve it again.",
+                    ? "Revokes the current sign-in and pauses local auto-sign-in until you reconnect."
+                    : "Forgets and revokes the current sign-in. The next command asks you to approve it again.",
                   primaryAction: { title: local ? "Disconnect" : "Sign Out", style: Alert.ActionStyle.Destructive },
                 });
                 if (!confirmed) return;

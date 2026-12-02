@@ -25,12 +25,12 @@ export async function registerClient(origin: string, redirectUri = RAYCAST_REDIR
     headers: { "content-type": "application/json" },
     redirect: "error",
     body: JSON.stringify({
-      client_name: "Threadshuttle",
+      client_name: "raycast-t3",
       redirect_uris: [redirectUri],
       token_endpoint_auth_method: "none",
     }),
   });
-  const { client_id } = await readJson<{ client_id: string }>(response, "Registering Threadshuttle with T3 Code");
+  const { client_id } = await readJson<{ client_id: string }>(response, "Registering raycast-t3 with T3 Code");
   return client_id;
 }
 

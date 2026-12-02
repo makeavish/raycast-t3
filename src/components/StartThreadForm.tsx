@@ -96,7 +96,7 @@ export function StartThreadForm(props: { preset?: ThreadPreset; prompt?: string 
   };
   const environmentLabel = environments.find((entry) => entry.environmentId === environmentId)?.label;
   const modelLabel = catalog.find(model).model?.label ?? model.model ?? "Default model";
-  const quicklinkName = `Threadshuttle: ${modelLabel}${project ? ` in ${project.title}` : ""}${
+  const quicklinkName = `T3: ${modelLabel}${project ? ` in ${project.title}` : ""}${
     environments.length > 1 && environmentLabel ? ` on ${environmentLabel}` : ""
   }`;
 
@@ -166,7 +166,7 @@ export function StartThreadForm(props: { preset?: ThreadPreset; prompt?: string 
       await popToRoot({ clearSearchBar: true });
     } catch (error) {
       await showFailureToast(error, {
-        title: "Thread started, but Threadshuttle could not finish",
+        title: "Thread started, but Raycast could not finish",
         primaryAction: { title: "Open in T3 Code", onAction: () => open(url) },
       });
     } finally {
@@ -308,7 +308,7 @@ export function StartThreadForm(props: { preset?: ThreadPreset; prompt?: string 
         value={chosenMode}
         error={modeUnavailable ? "Not available for this model or sign-in" : undefined}
         onChange={(next) => setChosenMode(next as RuntimeMode | typeof DEFAULT_MODE)}
-        info="Capped by the access you granted Threadshuttle when signing in."
+        info="Capped by the access you granted raycast-t3 when signing in."
       >
         <Form.Dropdown.Item value={DEFAULT_MODE} title={project ? "Project default" : "Default"} />
         {modeUnavailable ? (

@@ -162,7 +162,7 @@ export async function mintLocalPairingCode(baseDir = t3HomeDir()): Promise<strin
   try {
     const result = await execFileAsync(
       cli,
-      ["auth", "pairing", "create", "--json", "--ttl", "2m", "--label", "Threadshuttle"],
+      ["auth", "pairing", "create", "--json", "--ttl", "2m", "--label", "raycast-t3"],
       {
         env: { ...process.env, T3CODE_HOME: baseDir },
         timeout: 15_000,

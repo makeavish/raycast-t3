@@ -1,8 +1,8 @@
-# Contributing to Threadshuttle
+# Contributing to raycast-t3
 
-Thanks for helping improve **Threadshuttle**!
+Thanks for helping improve **raycast-t3**!
 
-> **Unofficial extension:** Threadshuttle is an unofficial Raycast extension for T3 Code. Not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
+> **Unofficial extension:** An unofficial Raycast extension for T3 Code. Not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
 
 ## Prerequisites
 
@@ -12,8 +12,8 @@ Thanks for helping improve **Threadshuttle**!
 ## Local Setup
 
 ```sh
-git clone https://github.com/saphid/threadshuttle.git
-cd threadshuttle
+git clone https://github.com/saphid/raycast-t3.git
+cd raycast-t3
 npm ci
 ```
 
@@ -55,7 +55,7 @@ npm run test:local
 ## Trademark & Branding Boundaries
 
 - Do **not** include official T3 Code or T3 Tools logos, icons, wordmarks, or trademarked artwork in this repository.
-- Keep unofficial attribution accurate and clear: Threadshuttle is an independent project compatible with T3 Code, not an official T3 Tools, Inc. product.
+- Keep unofficial attribution accurate and clear: `raycast-t3` is an independent project compatible with T3 Code, not an official T3 Tools, Inc. product.
 
 ## Pull Requests
 

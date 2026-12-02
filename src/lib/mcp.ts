@@ -121,7 +121,7 @@ export class McpSession {
   }
 
   async #request(method: string, params: unknown): Promise<unknown> {
-    const id = `threadshuttle-${this.#nextId++}`;
+    const id = `raycast-t3-${this.#nextId++}`;
     const replies = await this.#send({ jsonrpc: "2.0", id, method, params } as Envelope);
     const reply = replies.find((entry) => entry.id === id);
     if (!reply) throw new McpError(`T3 Code sent no reply to ${method}.`);
@@ -135,7 +135,7 @@ export class McpSession {
       const result = (await this.#request("initialize", {
         protocolVersion: PROTOCOL_VERSION,
         capabilities: {},
-        clientInfo: { name: "Threadshuttle", version: "1.0.0" },
+        clientInfo: { name: "raycast-t3", version: "1.0.0" },
       })) as { protocolVersion?: string };
       this.#protocolVersion = result.protocolVersion ?? PROTOCOL_VERSION;
       await this.#send({ jsonrpc: "2.0", method: "notifications/initialized" });

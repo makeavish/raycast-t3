@@ -2,7 +2,7 @@
   "use strict";
 
   const INSTALL_COMMAND =
-    "git clone --branch v0.1.0 --depth 1 https://github.com/saphid/threadshuttle.git && cd threadshuttle && npm ci && npm run install:local";
+    "git clone --branch v0.1.1 --depth 1 https://github.com/saphid/raycast-t3.git && cd raycast-t3 && npm ci && npm run install:local";
 
   const PRESETS = [
     {

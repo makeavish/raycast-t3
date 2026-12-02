@@ -13,10 +13,10 @@ function oauthClient(tokenKey: string, serverOrigin: string) {
   const providerId = tokenKey.startsWith("remote:") && !tokenKey.includes("#") ? serverOrigin : tokenKey;
   return new OAuth.PKCEClient({
     redirectMethod: OAuth.RedirectMethod.Web,
-    providerName: "Threadshuttle",
-    providerIcon: "threadshuttle-icon.png",
+    providerName: "raycast-t3",
+    providerIcon: "icon.png",
     providerId,
-    description: `Approve Threadshuttle on ${new URL(serverOrigin).host}. Pick the most it may do, such as Approval required or Full access to launch threads.`,
+    description: `Approve raycast-t3 on ${new URL(serverOrigin).host}. Pick the most it may do, such as Approval required or Full access to launch threads.`,
   });
 }
 

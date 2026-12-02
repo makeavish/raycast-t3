@@ -1,12 +1,19 @@
 # Changelog
 
-All notable changes to **Threadshuttle** are documented in this file.
+All notable changes to **raycast-t3** (unofficial Raycast extension for T3 Code) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-02
+
+### Changed
+
+- Simplified naming to plain **raycast-t3** (unofficial Raycast extension for T3 Code) across the manifest, docs, and website.
+- Pointed the website and metadata to `https://t3fun.saphid.app/raycast`.
+
 ## [0.1.0] - 2026-12-02
 
-Initial public release of **Threadshuttle** — _From hotkey to thread._
+Initial public release of the unofficial Raycast extension for T3 Code.
 
 ### Added
 

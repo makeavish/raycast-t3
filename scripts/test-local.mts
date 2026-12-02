@@ -1,4 +1,4 @@
-// Verifies Threadshuttle local T3 Code discovery, listener ownership, CLI pairing code minting,
+// Verifies raycast-t3 local T3 Code discovery, listener ownership, CLI pairing code minting,
 // loopback PKCE OAuth with the default `approval-required` ceiling, and live MCP tool calls,
 // always revoking its temporary token in `finally`.
 import assert from "node:assert/strict";
@@ -40,7 +40,7 @@ const session = new McpSession(`${local.origin}/mcp`, token.accessToken);
 try {
   assert.ok(token.accessToken.length > 0, "Expected non-empty accessToken");
   console.log(
-    "Threadshuttle local OAuth OK: access=",
+    "raycast-t3 local OAuth OK: access=",
     defaultAccess,
     "scope=",
     token.scope,

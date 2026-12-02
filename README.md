@@ -1,18 +1,18 @@
-# Threadshuttle
+# raycast-t3
 
-**From hotkey to thread.**
+**Unofficial Raycast extension for T3 Code.**
 
-> **Unofficial extension:** An unofficial Raycast extension for T3 Code. Not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
+> **Unofficial extension:** Not affiliated with, endorsed by, or maintained by T3 Tools, Inc.
 
-Website: [t3fun.saphid.com/raycast](https://t3fun.saphid.com/raycast) · Repository: [github.com/saphid/threadshuttle](https://github.com/saphid/threadshuttle)
+Website: [t3fun.saphid.app/raycast](https://t3fun.saphid.app/raycast) · Repository: [github.com/saphid/raycast-t3](https://github.com/saphid/raycast-t3)
 
-![Threadshuttle Start Thread prefilled from a Cmd+S Quicklink preset](docs/media/preset-draft.png)
+![Start Thread prefilled from a Cmd+S Quicklink preset](docs/media/preset-draft.png)
 
-Threadshuttle brings T3 Code's MCP server into Raycast so you can launch, find, reply to, and organize coding agent threads across your Mac and linked machines without leaving the keyboard.
+Brings T3 Code's MCP server into Raycast so you can launch, find, reply to, and organize coding agent threads across your Mac and linked machines without leaving the keyboard.
 
 ---
 
-## Why Threadshuttle
+## Highlights
 
 - **Local-first Desktop auto-discovery** — Leave the remote address blank to automatically detect a running T3 Code Desktop instance on your Mac from `~/.t3/userdata/server-runtime.json`, verified against the live listening PID via `lsof`.
 - **Zero-click CLI pairing** — Authenticates silently through T3 Code Desktop's bundled `~/.t3/bin/t3` CLI using a short-lived one-time pairing code and loopback PKCE OAuth. Local access defaults to `approval-required` and can be adjusted in Extension Preferences.
@@ -36,8 +36,8 @@ Threadshuttle brings T3 Code's MCP server into Raycast so you can launch, find, 
 Install the tagged release directly into Raycast from source:
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/saphid/threadshuttle.git
-cd threadshuttle
+git clone --branch v0.1.1 --depth 1 https://github.com/saphid/raycast-t3.git
+cd raycast-t3
 npm ci
 npm run install:local
 ```
@@ -49,7 +49,7 @@ Once built, open Raycast and search for **Start Thread** or **Search Threads**.
 ## First-Thread & `⌘S` Preset Walkthrough
 
 1. Open Raycast and run **Start Thread**.
-2. With **Remote T3 Code Address (Optional)** left blank, Threadshuttle discovers your local T3 Code Desktop instance and pairs automatically at the default `approval-required` ceiling.
+2. With **Remote T3 Code Address (Optional)** left blank, the extension discovers your local T3 Code Desktop instance and pairs automatically at the default `approval-required` ceiling.
 3. Choose an **Environment** (when linked machines are configured), **Project** (or **Scratch**), **Model**, model options such as **Effort**, **Permissions**, and optional **Plan mode** or **New worktree** settings.
 4. Type your prompt and press **`⌘↵`** to start and open the thread in T3 Code Desktop (or **`⇧⌘↵`** to start without opening).
 5. **Save a one-keystroke preset:** Before submitting, press **`⌘S`** (**Save Settings as Quicklink**) and assign the Quicklink an alias or hotkey in Raycast. Triggering that Quicklink later opens **Start Thread** prefilled with those exact settings and places the cursor in **Prompt**—it never auto-launches without your explicit **`⌘↵`**.
@@ -79,13 +79,13 @@ Once built, open Raycast and search for **Start Thread** or **Search Threads**.
 
 Filter by environment, spot threads needing attention at a glance, and jump straight into T3 Code Desktop via `t3code://`:
 
-![Threadshuttle Search Threads across studio-mac, build-box, and homelab-01](docs/media/search-threads.png)
+![Search Threads across studio-mac, build-box, and homelab-01](docs/media/search-threads.png)
 
 ### Read Conversations, Reply (`⌘M`), Answer Questions, and Disconnect
 
 Read recent turns, send follow-up messages or answer pending agent questions without context-switching, and revoke your session anytime:
 
-![Threadshuttle Thread Conversation and Actions panel](docs/media/reply-actions.png)
+![Thread Conversation and Actions panel](docs/media/reply-actions.png)
 
 ---
 
@@ -130,8 +130,8 @@ Read the full architecture and vulnerability reporting policy in [SECURITY.md](S
 
 If you previously installed the earlier local `t3-code` prototype:
 
-1. **Re-save your Quicklinks** — Open **Start Thread** in Threadshuttle, choose your settings, and press `⌘S` to recreate any saved Quicklinks against Threadshuttle.
-2. **Revoke the old grant** — Open **T3 Code → Settings → Sharing & access** and revoke the old `Raycast` grant so only your new Threadshuttle session remains active (with the new `approval-required` local default).
+1. **Re-save your Quicklinks** — Open **Start Thread**, choose your settings, and press `⌘S` to recreate any saved Quicklinks.
+2. **Revoke the old grant** — Open **T3 Code → Settings → Sharing & access** and revoke the old `Raycast` grant so only your new session remains active (with the new `approval-required` local default).
 3. **Remove the old local directory (optional)** — Delete `~/.config/raycast/extensions/t3-code` if the older prototype still appears in Raycast.
 
 ---
@@ -154,6 +154,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
 
 ## License & Trademark Notice
 
-Licensed under the [MIT License](LICENSE). The MIT License applies to Threadshuttle's source code only.
+Licensed under the [MIT License](LICENSE). The MIT License applies to this extension's source code only.
 
-Threadshuttle is an independent, unofficial project and is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. "T3 Code" and "T3 Tools" are trademarks of T3 Tools, Inc., used here solely to describe compatibility.
+`raycast-t3` is an independent, unofficial project and is not affiliated with, endorsed by, or maintained by T3 Tools, Inc. "T3 Code" and "T3 Tools" are trademarks of T3 Tools, Inc., used here solely to describe compatibility.
