@@ -1,0 +1,154 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "threadshuttle",
+  "version": "0.1.0",
+  "title": "Threadshuttle",
+  "description": "From hotkey to thread. Unofficial Raycast extension for T3 Code: start, search, and steer threads across local and linked environments.",
+  "icon": "threadshuttle-icon.png",
+  "author": "saphid",
+  "platforms": [
+    "macOS"
+  ],
+  "categories": [
+    "Developer Tools",
+    "Productivity"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "start-thread",
+      "title": "Start Thread",
+      "subtitle": "Threadshuttle",
+      "description": "Start a thread with a chosen environment, project, model, options and permissions. Type a prompt to start it with your last settings.",
+      "mode": "view",
+      "arguments": [
+        {
+          "name": "prompt",
+          "placeholder": "Prompt",
+          "type": "text",
+          "required": false
+        }
+      ]
+    },
+    {
+      "name": "search-threads",
+      "title": "Search Threads",
+      "subtitle": "Threadshuttle",
+      "description": "Find threads and open, message, interrupt, answer or organize them.",
+      "mode": "view"
+    },
+    {
+      "name": "projects",
+      "title": "Projects",
+      "subtitle": "Threadshuttle",
+      "description": "Browse, add, clone and manage projects.",
+      "mode": "view"
+    },
+    {
+      "name": "environments",
+      "title": "Environments",
+      "subtitle": "Threadshuttle",
+      "description": "This server and its linked machines, with their load.",
+      "mode": "view"
+    },
+    {
+      "name": "scheduled-tasks",
+      "title": "Scheduled Tasks",
+      "subtitle": "Threadshuttle",
+      "description": "Run, pause, edit and create scheduled tasks.",
+      "mode": "view"
+    },
+    {
+      "name": "workflows",
+      "title": "Workflows",
+      "subtitle": "Threadshuttle",
+      "description": "Follow workflow runs and answer their questions.",
+      "mode": "view"
+    },
+    {
+      "name": "set-theme",
+      "title": "Set Theme",
+      "subtitle": "Threadshuttle",
+      "description": "Switch T3 Code theme and appearance.",
+      "mode": "view"
+    },
+    {
+      "name": "sign-out",
+      "title": "Disconnect from T3 Code",
+      "subtitle": "Threadshuttle",
+      "description": "Revoke and pause Threadshuttle's T3 Code connection until you reconnect.",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "remoteServerUrl",
+      "title": "Remote T3 Code Address (Optional)",
+      "description": "Leave blank to connect to T3 Code Desktop on this Mac automatically (no browser sign-in). Or paste a remote T3 Connect / Tailscale HTTPS address.",
+      "type": "textfield",
+      "required": false,
+      "default": "",
+      "placeholder": "Local T3 Code on this Mac (auto-detected)"
+    },
+    {
+      "name": "localAccess",
+      "title": "Local Access",
+      "description": "Permission ceiling granted when automatically signing in to T3 Code on this Mac.",
+      "type": "dropdown",
+      "required": false,
+      "default": "approval-required",
+      "data": [
+        { "title": "Approval required", "value": "approval-required" },
+        { "title": "Auto-accept edits", "value": "auto-accept-edits" },
+        { "title": "Auto", "value": "auto" },
+        { "title": "Full access", "value": "full-access" },
+        { "title": "Read only", "value": "read-only" }
+      ]
+    },
+    {
+      "name": "openThreadsIn",
+      "title": "Open Threads In",
+      "description": "Open threads in T3 Code Desktop on this Mac or in the hosted web app.",
+      "type": "dropdown",
+      "required": false,
+      "default": "desktop",
+      "data": [
+        { "title": "T3 Code Desktop", "value": "desktop" },
+        { "title": "Web App (app.t3.codes)", "value": "web" }
+      ]
+    },
+    {
+      "name": "openAfterStart",
+      "title": "After Starting",
+      "label": "Open new threads in T3 Code",
+      "description": "Open a thread as soon as it starts.",
+      "type": "checkbox",
+      "required": false,
+      "default": true
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.14.1",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^2.2.0",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.1",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
+  },
+  "scripts": {
+    "build": "ray build",
+    "dev": "ray develop",
+    "install:local": "bash scripts/install-local.sh",
+    "lint": "ray lint",
+    "fix-lint": "ray lint --fix",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test scripts/test-unit.mts",
+    "smoke": "tsx scripts/smoke.mts",
+    "test:local": "tsx scripts/test-local.mts"
+  }
+}

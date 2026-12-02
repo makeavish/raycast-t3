@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 — Page Not Found · Threadshuttle</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="/raycast" aria-label="Threadshuttle home">
+          <img class="brand-mark" src="/icon.svg" alt="" width="32" height="32" />
+          <span>Threadshuttle</span>
+        </a>
+
+        <div class="header-actions">
+          <button
+            id="theme-toggle"
+            class="theme-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="Switch color theme"
+          >
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+            </svg>
+            <span id="theme-toggle-label">Light</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="not-found-main">
+      <div class="container">
+        <section class="not-found-card" aria-labelledby="not-found-heading">
+          <img class="not-found-icon" src="/icon.svg" alt="Threadshuttle mark" width="60" height="60" />
+          <p class="not-found-code">ERROR 404</p>
+          <h1 id="not-found-heading">Thread not found</h1>
+          <p>
+            The page you requested does not exist on this site. Head back to the Threadshuttle Raycast extension page.
+          </p>
+          <a class="btn btn-primary" href="/raycast">Back to /raycast</a>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-legal">
+          T3 Code is a trademark of T3 Tools, Inc. Threadshuttle is an independent, unofficial project.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
