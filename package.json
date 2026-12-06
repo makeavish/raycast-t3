@@ -19,7 +19,7 @@
       "name": "start-thread",
       "title": "Start Thread",
       "subtitle": "raycast-t3",
-      "description": "Start a thread with a chosen environment, project, model, options and permissions. Type a prompt to start it with your last settings.",
+      "description": "Start a thread with a chosen environment, project, model, options and permissions. Type a prompt to start it in your last project with T3 Code's default model and permissions.",
       "mode": "view",
       "arguments": [
         {

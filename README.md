@@ -54,7 +54,7 @@ Once built, open Raycast and search for **Start Thread** or **Search Threads**.
 4. Type your prompt and press **`⌘↵`** to start and open the thread in T3 Code Desktop (or **`⇧⌘↵`** to start without opening).
 5. **Save a one-keystroke preset:** Before submitting, press **`⌘S`** (**Save Settings as Quicklink**) and assign the Quicklink an alias or hotkey in Raycast. Triggering that Quicklink later opens **Start Thread** prefilled with those exact settings and places the cursor in **Prompt**—it never auto-launches without your explicit **`⌘↵`**.
 
-> Tip: Typing a prompt directly into **Start Thread** from Raycast's root search opens the draft form with that prompt and your last-used settings on the current server, waiting for **`⌘↵`**.
+> Tip: Typing a prompt directly into **Start Thread** from Raycast's root search opens the draft form with that prompt in your last-used project on the current server, waiting for **`⌘↵`**. Model, effort and permissions start at **T3 Code default**: the project's default model, else the one in T3 Code's Settings, and T3 Code's default permissions. A Quicklink keeps the exact model and permissions it was saved with.
 
 ---
 
@@ -62,7 +62,7 @@ Once built, open Raycast and search for **Start Thread** or **Search Threads**.
 
 | Command | Description |
 | --- | --- |
-| **Start Thread** | Pick environment, project (or Scratch), model, options (such as effort), permissions, plan mode, worktree/base branch, title, and prompt. Save presets with `⌘S`; launch explicitly with `⌘↵`. |
+| **Start Thread** | Pick environment, project (or Scratch), model, options (such as effort), permissions, plan mode, worktree/base branch, title, and prompt. Model and permissions default to T3 Code's own settings. Save presets with `⌘S`; launch explicitly with `⌘↵`. |
 | **Search Threads** | Browse **Needs Attention**, **Working**, and **Recent** threads (or switch between Active, Pinned, Snoozed, Settled, and full-text search) across linked environments. Open (`t3code://`), read conversations, send messages (`⌘M`), answer agent questions (`⇧⌘A`), interrupt, pin, settle, snooze, rename, change model, manage queued messages, and archive. |
 | **Projects** | Start a thread in a project, inspect its threads or scheduled tasks, and add, clone, rename, pin, archive, or remove projects. |
 | **Environments** | View this server and its linked machines with live CPU, memory, and disk load, and jump straight into any environment. |

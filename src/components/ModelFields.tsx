@@ -59,23 +59,14 @@ export function useModelCatalog(env: Record<string, unknown>, execute: boolean) 
   };
 }
 
-export function defaultModel(providers: CapabilityProvider[]): ModelChoice {
-  const favorite = providers.flatMap((provider) =>
-    provider.models.filter((model) => model.favorite).map((model) => ({ provider, model })),
-  )[0];
-  const first =
-    favorite ?? (providers[0]?.models[0] ? { provider: providers[0], model: providers[0].models[0] } : undefined);
-  return first
-    ? { instanceId: first.provider.providerInstanceId, model: first.model.id, options: {} }
-    : { options: {} };
-}
-
 export function ModelDropdown(props: {
   catalog: ReturnType<typeof useModelCatalog>;
   value: ModelChoice;
   onChange: (value: ModelChoice) => void;
+  /** Adds a first item that sends no model, so T3 Code applies its own default. */
+  defaultTitle?: string;
 }) {
-  const { catalog, value, onChange } = props;
+  const { catalog, value, onChange, defaultTitle } = props;
   const selected = catalog.find(value);
   const favorites = catalog.providers.flatMap((provider) =>
     provider.models.filter((model) => model.favorite).map((model) => ({ provider, model })),
@@ -104,11 +95,16 @@ export function ModelDropdown(props: {
       throttle
       onSearchTextChange={catalog.setSearch}
       onChange={(key) => {
+        if (key === "" && defaultTitle !== undefined) {
+          if (value.model) onChange({ options: {} });
+          return;
+        }
         const parsed = parseModelKey(key);
         if (!parsed || (parsed.instanceId === value.instanceId && parsed.model === value.model)) return;
         onChange({ ...parsed, options: {}, descriptor: catalog.find({ ...parsed, options: {} }).model });
       }}
     >
+      {defaultTitle !== undefined ? <Form.Dropdown.Item value="" title={defaultTitle} keywords={["default"]} /> : null}
       {selectedKey && !listedKeys.has(selectedKey) ? (
         <Form.Dropdown.Item
           value={selectedKey}

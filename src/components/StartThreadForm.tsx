@@ -18,18 +18,19 @@ import { useRef, useState } from "react";
 import { useEnvironments, useProjects } from "../lib/hooks";
 import { type LaunchedThread, type ThreadPreset, launchThread, newNonce, rememberPreset } from "../lib/launch";
 import { LocalDisconnectedError, LocalServerNotRunningError, envArg, origin, reconnect, threadUrl } from "../lib/t3";
-import { type RuntimeMode, optionsMap } from "../lib/types";
+import type { RuntimeMode } from "../lib/types";
 import {
   type ModelChoice,
   ModelDropdown,
   ModelOptionFields,
   allowedRuntimeModes,
-  defaultModel,
   useModelCatalog,
 } from "./ModelFields";
 
 const SCRATCH = "";
 const DEFAULT_MODE = "";
+/** No model: T3 Code picks the project's default model, else the one in its Settings. */
+const T3_DEFAULT_MODEL: ModelChoice = { options: {} };
 
 export function StartThreadForm(props: { preset?: ThreadPreset; prompt?: string }) {
   const preset = props.preset ?? {};
@@ -56,15 +57,7 @@ export function StartThreadForm(props: { preset?: ThreadPreset; prompt?: string 
   const [chosenModel, setChosenModel] = useState<ModelChoice | undefined>(
     preset.model ? { instanceId: preset.instanceId, model: preset.model, options: preset.options ?? {} } : undefined,
   );
-  const projectDefault = project?.defaultModelSelection;
-  const projectModel = projectDefault?.instanceId
-    ? {
-        instanceId: projectDefault.instanceId,
-        model: projectDefault.model,
-        options: optionsMap(projectDefault.options),
-      }
-    : undefined;
-  const model = chosenModel ?? projectModel ?? defaultModel(catalog.providers);
+  const model = chosenModel ?? T3_DEFAULT_MODEL;
   const provider = catalog.find(model).provider;
 
   const modes = allowedRuntimeModes(catalog.ceiling, provider);
@@ -115,8 +108,8 @@ export function StartThreadForm(props: { preset?: ThreadPreset; prompt?: string 
     }
     if (projectId && loadingProjects) return "Still loading projects";
     if (projectMissing) return "That project no longer exists. Pick a project.";
-    if (!catalog.loaded) return "Still loading models";
-    if (!model.model) return "Pick a model first";
+    // T3 Code's own defaults need no catalog, so a quick prompt can go before the models load.
+    if (!catalog.loaded && (model.model || runtimeMode)) return "Still loading models";
     if (modeUnavailable) return "This model or sign-in cannot use those permissions. Pick others.";
     if (current.workspace === "worktree" && !current.baseRef) return "Name the base branch for the worktree";
     return undefined;
@@ -300,7 +293,7 @@ export function StartThreadForm(props: { preset?: ThreadPreset; prompt?: string 
             />
           ))}
       </Form.Dropdown>
-      <ModelDropdown catalog={catalog} value={model} onChange={setChosenModel} />
+      <ModelDropdown catalog={catalog} value={model} onChange={setChosenModel} defaultTitle="T3 Code default" />
       <ModelOptionFields catalog={catalog} value={model} onChange={setChosenModel} />
       <Form.Dropdown
         id="runtimeMode"

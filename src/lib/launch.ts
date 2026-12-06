@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 
 import { LocalStorage } from "@raycast/api";
 
+import { rememberedPart } from "./preset";
 import { envArg, origin, t3 } from "./t3";
 import type { OptionValue, RuntimeMode } from "./types";
 
@@ -35,7 +36,8 @@ export async function lastPreset(): Promise<ThreadPreset | undefined> {
   const raw = await LocalStorage.getItem<string>(key);
   if (!raw) return undefined;
   try {
-    return JSON.parse(raw) as ThreadPreset;
+    // Earlier versions saved the model and permissions too; only the location carries over.
+    return rememberedPart(JSON.parse(raw) as ThreadPreset);
   } catch {
     return undefined;
   }
@@ -44,7 +46,7 @@ export async function lastPreset(): Promise<ThreadPreset | undefined> {
 export async function rememberPreset(preset: ThreadPreset): Promise<void> {
   const targetOrigin = preset.origin ?? origin();
   if (!targetOrigin) return;
-  await LocalStorage.setItem(`last-thread-preset:${targetOrigin}`, JSON.stringify(preset));
+  await LocalStorage.setItem(`last-thread-preset:${targetOrigin}`, JSON.stringify(rememberedPart(preset)));
 }
 
 function titleFrom(prompt: string): string {

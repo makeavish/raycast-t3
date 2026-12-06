@@ -20,6 +20,7 @@ import {
 } from "../src/lib/local.ts";
 import { McpError, serverOrigin } from "../src/lib/mcp.ts";
 import type { IssuedToken } from "../src/lib/oauth.ts";
+import { rememberedPart } from "../src/lib/preset.ts";
 
 function makeLocal(port = 3773): LocalServer {
   return { origin: `http://127.0.0.1:${port}`, hostname: "127.0.0.1", port, pid: process.pid, baseDir: "/tmp" };
@@ -970,4 +971,25 @@ test("remote signOut does not set local disconnected state", async () => {
   await h.client.t3("t3_environment_read");
   assert.equal(h.localOAuthCalls.length, 1);
   assert.equal(h.localOAuthCalls[0]?.access, "full-access");
+});
+
+test("Start Thread remembers only where the last thread ran, so T3 Code's defaults apply next time", () => {
+  const origin = "http://127.0.0.1:3773";
+  assert.deepEqual(
+    rememberedPart({
+      origin,
+      environmentId: "env-linked",
+      projectId: "project-1",
+      instanceId: "codex",
+      model: "some-model",
+      options: { reasoningEffort: "high" },
+      runtimeMode: "auto",
+      plan: true,
+      workspace: "worktree",
+      baseRef: "origin/main",
+    }),
+    { origin, environmentId: "env-linked", projectId: "project-1" },
+  );
+  // Scratch on this server: nothing but the server is kept.
+  assert.deepEqual(rememberedPart({ origin, model: "some-model", instanceId: "codex" }), { origin });
 });
