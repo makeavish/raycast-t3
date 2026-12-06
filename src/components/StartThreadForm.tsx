@@ -301,9 +301,9 @@ export function StartThreadForm(props: { preset?: ThreadPreset; prompt?: string 
         value={chosenMode}
         error={modeUnavailable ? "Not available for this model or sign-in" : undefined}
         onChange={(next) => setChosenMode(next as RuntimeMode | typeof DEFAULT_MODE)}
-        info="Capped by the access you granted raycast-t3 when signing in."
+        info="T3 Code default uses the project's default permissions, else the one in T3 Code's Settings. Capped by the access you granted raycast-t3 when signing in."
       >
-        <Form.Dropdown.Item value={DEFAULT_MODE} title={project ? "Project default" : "Default"} />
+        <Form.Dropdown.Item value={DEFAULT_MODE} title="T3 Code default" />
         {modeUnavailable ? (
           <Form.Dropdown.Item value={chosenMode} title={`${chosenMode} (not available)`} icon={Icon.Warning} />
         ) : null}
