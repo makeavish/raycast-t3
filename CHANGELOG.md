@@ -9,7 +9,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 ### Changed
 
 - **Start Thread** model now defaults to **T3 Code default**: no model is sent, so T3 Code uses the project's default model, else the one in its Settings, with that model's saved options such as effort. Previously the form picked the first favorite model it listed.
-- **Start Thread** permissions default is labelled **T3 Code default** and explained in the field's info. It sends no permission mode, so T3 Code uses the project's default, else the one in its Settings, capped by the access granted to raycast-t3.
 - **Start Thread** remembers only the last environment and project. Model, options, permissions, plan mode and workspace start at T3 Code's defaults each time; Quicklinks still keep the exact settings they were saved with.
 - **Start Thread** with T3 Code's default model and permissions no longer waits for the model list to load before it can start.
 
